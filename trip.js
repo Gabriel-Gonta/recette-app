@@ -1050,6 +1050,34 @@ window.SORTIES = {
 
   marge: { t: "Marge", d: "Marge : pêche ou jour de pluie, pour rattraper ce qui a sauté", p: [] },
 
+  kitakyushuJ1: { t: "Kitakyushu, jour 1 : Kokura & Sarakura", full: true, city: "Kitakyushu", night: "Kokura", out: ["lunch", "dinner"],
+    d: "Château de Kokura et son jardin, marché Tanga, puis Yahata pour la vue de nuit au Sarakurayama (fermé le mardi, donc ce lundi). Nuit à Kokura",
+    info: "JR local Hakata → Kokura (environ 1 300 ¥, 1h10) ou bus express depuis Tenjin (environ 1 350 ¥). Kokura ↔ Yahata en JR, environ 15 min. Nuit : Hostel TangaTable, dortoir mixte (3 960 ¥, annulation gratuite)",
+    steps: [
+      { t: "JR (ou bus express) jusqu'à Kokura", p: [["Gare de Kokura", "小倉駅"]] },
+      { t: "Château de Kokura et son jardin", info: "Environ 560 ¥ château + jardin, 9h–17h (jusqu'à 20h d'avril à octobre). Cérémonie du thé possible dans le jardin", p: [["Château de Kokura", "小倉城"], ["Jardin du château de Kokura", "小倉城庭園"]] },
+      { t: "Marché Tanga", info: "Gratuit, à 10 min à pied du château. Spécialité : le nukadaki (poisson mijoté dans la purée de son de riz). Beaucoup de stands ferment vers 17h", p: [["Marché Tanga", "旦過市場", { w: "https://www.tangaichiba.jp/" }]] },
+      { t: "📚 Option : musée du manga (Aruaru City)", info: "11h–19h, 480 ¥. Ouvert le lundi (fermé le mardi, donc c'est aujourd'hui ou jamais). Boutiques d'anime et de figurines dans le même bâtiment", p: [["Musée du manga de Kitakyushu", "北九州市漫画ミュージアム", { a: "北九州市小倉北区浅野2-14-5 あるあるCity 5–6F" }]] },
+      { t: "JR jusqu'à Yahata, navette gratuite jusqu'au téléphérique", info: "Environ 1 navette par heure", p: [["Gare de Yahata", "八幡駅 北九州"]] },
+      { t: "Sarakurayama : coucher du soleil et vue de nuit", info: "Téléphérique + slope car 1 230 ¥ A/R, 10h–20h, dernière montée 19h20. Coucher du soleil vers 17h10", p: [["Téléphérique du mont Sarakura", "皿倉山ケーブルカー", { w: "https://www.sarakurayama-cablecar.co.jp/" }]] },
+      { t: "JR jusqu'à Kokura, nuit au Hostel TangaTable", info: "Juste à côté du marché Tanga", p: [["Hostel TangaTable", "TangaTable 小倉"]] },
+    ],
+    p: [] },
+  kitakyushuJ2: { t: "Kitakyushu, jour 2 : Mojiko & Kanmon", full: true, city: "Kitakyushu", out: ["breakfast", "lunch"],
+    d: "Mojiko Retro, bateau pour le marché Karato à Shimonoseki et le sanctuaire Akama, retour à pied par le tunnel du Kanmon, yaki-curry à Mojiko",
+    info: "JR Kokura → Mojiko environ 15 min (environ 280 ¥). Bateau Kanmon Mojiko → Karato environ 5 min, environ 400 ¥. Retour à Fukuoka en JR local depuis Mojiko (environ 1 500 ¥)",
+    alerts: ["Le stand de sushis du marché Karato (« Iki-iki Bakangai ») n'a lieu que du vendredi au dimanche. Un mardi, le marché est ouvert, mais tu achètes les sushis et sashimis aux étals du rez-de-chaussée ou tu manges un kaisendon dans les restos de l'étage (le matin, jusqu'à 15h)."],
+    steps: [
+      { t: "JR jusqu'à Mojiko : Mojiko Retro", info: "Gratuit. La gare de 1914, les entrepôts en brique et le pont-levis Blue Wing au bord du détroit", p: [["Mojiko Retro", "門司港レトロ"], ["Gare de Mojiko", "門司港駅"]] },
+      { t: "Bateau Kanmon pour Karato (Shimonoseki)", info: "Environ 5 min, environ 400 ¥, un départ toutes les 20 min environ", p: [["Embarcadère de Mojiko (ferry Kanmon)", "門司港桟橋 関門汽船"]] },
+      { t: "Marché Karato", info: "Fugu, sushis et poissons. Arrive avant midi : beaucoup d'étals ferment l'après-midi", p: [["Marché de Karato", "唐戸市場"]] },
+      { t: "Sanctuaire Akama", info: "Gratuit, à 10 min à pied du marché. La porte rouge et blanche, style palais de dragon, face au détroit", p: [["Akama-jingu", "赤間神宮"]] },
+      { t: "Retour à pied par le tunnel du Kanmon", info: "Gratuit, 780 m sous la mer, avec la frontière entre Yamaguchi et Fukuoka au milieu. Entrée côté Shimonoseki : arrêt de bus Mimosusogawa (10 min à pied d'Akama). Côté Moji, sortie à Mekari, puis bus ou environ 30 min à pied jusqu'à Mojiko", p: [["Tunnel piéton de Kanmon (côté Shimonoseki)", "関門トンネル人道 下関側"], ["Tunnel piéton de Kanmon (côté Moji)", "関門トンネル人道 門司側"]] },
+      { t: "Yaki-curry à Mojiko", info: "Le curry gratiné au four, la spécialité de Mojiko, environ 1 000–1 500 ¥", p: [] },
+      { t: "Retour à Fukuoka en JR depuis Mojiko", p: [["Gare de Mojiko", "門司港駅"]] },
+    ],
+    p: [] },
+
   /* ---------------- PLAN B (ta liste « Pour les après-midi libres et les jours de pluie ») ---------------- */
   yanagibashi: { t: "Marché Yanagibashi (le matin)", d: "Marché Yanagibashi (le matin)", b: "Près du centre",
     p: [["Marché Yanagibashi", "柳橋連合市場", { a: "福岡市中央区春吉1-6-1", w: "https://yanagibashi-rengo.net/" }]] },
@@ -1161,9 +1189,9 @@ window.DAYS = {
   "2026-12-03": { m: "journee", s: ["takeoNagasaki"] },
   "2026-12-04": { m: "journee", s: ["nagasakiN2"] },
   "2026-12-05": { m: "weekend", s: ["yanagawa"] },
-  "2026-12-06": { m: "weekend", s: ["reposS"] },
-  "2026-12-07": { m: "journee", s: ["sagaYoshinogari"] },
-  "2026-12-08": { m: "journee", s: ["fukuokaMusees"] },
+  "2026-12-06": { m: "weekend", s: ["sagaYoshinogari"] },
+  "2026-12-07": { m: "journee", s: ["kitakyushuJ1"] },
+  "2026-12-08": { m: "journee", s: ["kitakyushuJ2"] },
   "2026-12-09": { m: "journee", s: ["marge"] },
   "2026-12-10": { m: "kick", s: ["marge"] },
   "2026-12-11": { m: "journee", s: [] },
@@ -1185,7 +1213,7 @@ window.EVENTS = [
   { when: "31 oct.", from: "2026-10-31", what: "Halloween à Tokyo", where: "Pub crawl Roppongi", date: "2026-10-31" },
   { when: "3 nov.", from: "2026-11-03", what: "Jour férié", where: "Tokyo : shopping otaku + punk" },
   { when: "23 nov.", from: "2026-11-23", what: "Jour férié", where: "" },
-  { when: "6 déc.", from: "2026-12-06", what: "Marathon international de Fukuoka (gratuit)", where: "Dim. 6 déc. (jour de repos) : départ 12h10 au stade Heiwadai, parc Maizuru", date: "2026-12-06" },
+  { when: "6 déc.", from: "2026-12-06", what: "Marathon international de Fukuoka (gratuit)", where: "Non placé (tu es à Saga le 6)" },
 ];
 
 /* ---------- À réserver ---------- */
@@ -1204,6 +1232,7 @@ window.BOOKINGS = [
   { id: "karatsu", what: "HOTEL KARAE, dortoir (1→2/12)", for: "2026-12-01", cost: "4 400 ¥" },
   { id: "takeo", what: "yol Guesthouse, dortoir (2→3/12)", for: "2026-12-02", cost: "4 500 ¥" },
   { id: "nagasaki", what: "GATE80, chambre seule sans personnel (3→4/12), ou Almas 3 506 ¥ (noté 8,9)", for: "2026-12-03", cost: "2 682 ¥" },
+  { id: "kokura", what: "Hostel TangaTable à Kokura, dortoir mixte (7→8/12), annulation gratuite", for: "2026-12-07", cost: "3 960 ¥" },
   { id: "yanagawa", what: "Formule barque + unagi à Yanagawa (5/12)", for: "2026-12-05", cost: "barque 2 200 ¥ + unagi" },
 ];
 
