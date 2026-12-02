@@ -1219,12 +1219,13 @@ window.SORTIES = {
       { h: "Soir", t: "Premier hotpot", p: [] },
     ],
     p: [] },
-  chongqing18: { t: "Téléphérique du Yangtsé & Nanshan", full: true, city: "Chongqing", night: "Chongqing", out: ["breakfast", "lunch", "dinner"],
-    d: "Le téléphérique du Yangtsé (长江索道) un matin de semaine, pour éviter la queue. Puis Longmenhao (龙门浩) de l'autre côté du fleuve. Le soir, le belvédère de Nanshan (一棵树观景台) pour la vue de nuit sur la ville. C'est loin à pied mais facile en taxi.",
+  chongqing18: { t: "Yangtsé, Avengers & Nanshan", full: true, city: "Chongqing", night: "Chongqing", out: ["breakfast", "lunch", "dinner"],
+    d: "Le téléphérique du Yangtsé (长江索道) un matin de semaine, pour éviter la queue. Puis Longmenhao (龙门浩) de l'autre côté du fleuve. L'après-midi, cinéma : Avengers: Doomsday en VO. Le soir, le belvédère de Nanshan (一棵树观景台) pour la vue de nuit sur la ville. C'est loin à pied mais facile en taxi.",
     info: "Téléphérique environ 20 CNY l'aller, 30 CNY A/R. Belvédère de Nanshan environ 30 CNY",
     steps: [
       { h: "Matin", t: "Téléphérique du Yangtsé", p: [["Téléphérique du Yangtsé", "长江索道"]] },
       { t: "Longmenhao", info: "La vieille rue de l'autre côté du fleuve", p: [["Longmenhao", "龙门浩老街"]] },
+      { h: "~14h30", t: "🎬 Avengers: Doomsday en VO anglaise", info: "Sorti en Chine le 16/12. Les séances du 18 sortent environ une semaine avant : réserve vers le 11–12/12 dans Taopiaopiao (淘票票, dans Alipay) ou Maoyan (猫眼). Choisis une séance « 英语 » ou « 原版 » (VO anglaise, sous-titres chinois), pas « 国语 » (doublé). Prends une séance qui commence entre 14h et 15h30, pour être à Nanshan à la tombée de la nuit (vers 18h). Le Wanda de Nanping est à 10 min en taxi de Longmenhao, sur la route de Nanshan. Sinon, achète au guichet du cinéma avec ton passeport", p: [["Wanda Cinemas Nanping", "万达影城 南坪万达广场", { a: "重庆市南岸区南城大道8号 · métro ligne 3 Nanping" }]] },
       { h: "Soir", t: "Belvédère de Nanshan (Yikeshu)", info: "En taxi", p: [["Belvédère Yikeshu", "一棵树观景台"]] },
     ],
     p: [] },
@@ -1413,6 +1414,7 @@ window.BOOKINGS = [
   { id: "cite", what: "⏰ Cité interdite (15/12) : billets le mardi 8/12 à 20h heure de Pékin = 21h heure du Japon, sur le site du Palace Museum, avec ton passeport", for: "2026-12-08", cost: "≈ 40 CNY" },
   { id: "pekinHotel", what: "Hôtel à Pékin, quartier Dongcheng (Wangfujing ou Dongsi), 11→16/12", for: "2026-12-11", cost: "" },
   { id: "chongqingHotel", what: "Hôtel à Chongqing, 16→20/12", for: "2026-12-16", cost: "" },
+  { id: "avengers", what: "🎬 Avengers: Doomsday le 18/12 à Chongqing : séance en VO anglaise (英语/原版), vers 14h–15h30, dans Taopiaopiao (Alipay) ou Maoyan, dès que les séances sortent (vers le 11–12/12)", for: "2026-12-11", cost: "≈ 40–80 CNY (IMAX plus cher)" },
   { id: "chineApps", what: "Avant la Chine : VPN, Alipay et WeChat Pay avec ta carte, DiDi (dans Alipay)", for: "2026-12-10", cost: "" },
   { id: "kokura", what: "Hostel TangaTable à Kokura, dortoir mixte (7→8/12), annulation gratuite", for: "2026-12-07", cost: "3 960 ¥" },
 ];
