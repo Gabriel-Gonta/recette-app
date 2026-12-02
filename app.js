@@ -78,7 +78,9 @@
     plan.rev = TRIP.rev; savePlan();
   }
 
-  const inTokyo = (date) => date >= TRIP.tokyo.from && date <= TRIP.tokyo.to;
+  const inChina = (date) => !!TRIP.china && date >= TRIP.china.from && date <= TRIP.china.to;
+  // « voyage » : Tokyo ou Chine (pas de salle ni de kick, repas dehors)
+  const inTokyo = (date) => (date >= TRIP.tokyo.from && date <= TRIP.tokyo.to) || inChina(date);
   const inTrip = (date) => date >= TRIP.start && date <= TRIP.end;
   function baseDay(date) {
     if (DAYS[date]) return DAYS[date];
@@ -523,7 +525,7 @@
   const mapsGo = (q) => `https://maps.apple.com/?daddr=${encodeURIComponent(q)}&dirflg=r`;
   const dateLabel = (date, long = false) => { const d = parse(date); return `${(long ? DAY_LONG : DAY_SHORT)[dow(d)]}${long ? "" : "."} ${d.getDate()} ${long ? MONTHS[d.getMonth()] : MONTHS[d.getMonth()].slice(0, 4) + "."}`; };
   const MTYPE = {
-    kick: "Kick 12h–13h", salle: "Salle 10h–11h30", journee: "Journée 9h–17h", weekend: "Week-end", matin: "Matinée sumo", tokyo: "Tokyo",
+    kick: "Kick 12h–13h", salle: "Salle 10h–11h30", journee: "Journée 9h–17h", weekend: "Week-end", matin: "Matinée sumo", tokyo: "Tokyo", chine: "Chine",
   };
 
   function placeRow(name, q, extra = {}) {
@@ -602,7 +604,7 @@
     const base = baseDay(date);
     const tokyo = inTokyo(date);
     const month = TRIP.months[d.getMonth()];
-    const kind = tokyo ? "tokyo" : isKick(date) ? "kick" : isGym(date) ? "salle" : isWeekend(date) ? "weekend" : so.some((s) => s.morning) ? "matin" : so.some((s) => s.full) ? "journee" : "";
+    const kind = tokyo ? (inChina(date) ? "chine" : "tokyo") : isKick(date) ? "kick" : isGym(date) ? "salle" : isWeekend(date) ? "weekend" : so.some((s) => s.morning) ? "matin" : so.some((s) => s.full) ? "journee" : "";
     const main = so.find((s) => !s.evening) || so[0];
     const title = main ? main.t : tokyo ? "Tokyo" : "Libre";
     const dayNote = !tokyo && base.note && !plan.assign[date] ? base.note : "";

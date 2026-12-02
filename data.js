@@ -458,9 +458,9 @@ window.SESSIONS = {
     ],
   },
   tokyo: {
-    name: "Tokyo", focus: "Marche", kind: "cardio", duration: 0,
+    name: "Voyage", focus: "Marche", kind: "cardio", duration: 0,
     blocks: [
-      { n: "15 000 pas", d: "", cue: "Tokyo se visite à pied : c'est ton cardio de la semaine." },
+      { n: "15 000 pas", d: "", cue: "La ville se visite à pied : c'est ton cardio de la semaine." },
       { n: "Circuit chambre d'hôtel", d: "20 min · facultatif", cue: "3 tours : 15 pompes, 20 squats, 10 fentes par jambe, 40 s de gainage. 1 min de repos entre les tours." },
     ],
   },
