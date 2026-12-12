@@ -528,12 +528,16 @@
     kick: "Kick 12h–13h", salle: "Salle 10h–11h30", journee: "Journée 9h–17h", weekend: "Week-end", matin: "Matinée sumo", tokyo: "Tokyo", chine: "Chine",
   };
 
+  // En Chine : coordonnées exactes (GCJ-02) ouvertes dans Amap (高德), qui est juste là-bas
+  const amapPin = ([lat, lng], q) => `https://uri.amap.com/marker?position=${lng},${lat}&name=${encodeURIComponent(q)}&coordinate=gaode&callnative=1`;
+  const amapGo = ([lat, lng], q) => `https://uri.amap.com/navigation?to=${lng},${lat},${encodeURIComponent(q)}&mode=bus&coordinate=gaode&callnative=1`;
   function placeRow(name, q, extra = {}) {
+    const ll = extra.ll;
     return `<li>
-      <span class="place-name">${esc(name)}${extra.a ? `<small class="addr">${esc(extra.a)}</small>` : ""}</span>
+      <span class="place-name">${esc(name)}${extra.a ? `<small class="addr">${esc(extra.a)}</small>` : ""}<small class="addr">${ll ? `${esc(q)} · ${ll[0].toFixed(5)}, ${ll[1].toFixed(5)}` : ""}</small></span>
       <span class="place-btns">
-        <a class="map-btn" href="${mapsSearch(q)}" target="_blank" rel="noopener" aria-label="Voir ${esc(name)} dans Plans">${ICON.pin}Plans</a>
-        <a class="map-btn go" href="${mapsGo(q)}" target="_blank" rel="noopener" aria-label="Itinéraire en transports vers ${esc(name)}">${ICON.route}Y aller</a>
+        <a class="map-btn" href="${ll ? amapPin(ll, q) : mapsSearch(q)}" target="_blank" rel="noopener" aria-label="Voir ${esc(name)} sur la carte">${ICON.pin}${ll ? "Amap" : "Plans"}</a>
+        <a class="map-btn go" href="${ll ? amapGo(ll, q) : mapsGo(q)}" target="_blank" rel="noopener" aria-label="Itinéraire vers ${esc(name)}">${ICON.route}Y aller</a>
         ${extra.w ? `<a class="map-btn web" href="${esc(extra.w)}" target="_blank" rel="noopener" aria-label="Site de ${esc(name)}">${ICON.globe}Site</a>` : ""}
       </span>
     </li>`;
