@@ -528,16 +528,30 @@
     kick: "Kick 12h–13h", salle: "Salle 10h–11h30", journee: "Journée 9h–17h", weekend: "Week-end", matin: "Matinée sumo", tokyo: "Tokyo", chine: "Chine",
   };
 
-  // En Chine : coordonnées exactes (GCJ-02) ouvertes dans Amap (高德), qui est juste là-bas
-  const amapPin = ([lat, lng], q) => `https://uri.amap.com/marker?position=${lng},${lat}&name=${encodeURIComponent(q)}&coordinate=gaode&callnative=1`;
-  const amapGo = ([lat, lng], q) => `https://uri.amap.com/navigation?to=${lng},${lat},${encodeURIComponent(q)}&mode=bus&coordinate=gaode&callnative=1`;
+  // En Chine : coordonnées notées en GCJ-02 (cartes chinoises), converties en WGS-84 pour Apple Plans
+  function gcjToWgs(lat, lng) {
+    const a = 6378245.0, ee = 0.00669342162296594323, PI = Math.PI;
+    const tLat = (x, y) => -100 + 2 * x + 3 * y + 0.2 * y * y + 0.1 * x * y + 0.2 * Math.sqrt(Math.abs(x))
+      + (20 * Math.sin(6 * x * PI) + 20 * Math.sin(2 * x * PI)) * 2 / 3 + (20 * Math.sin(y * PI) + 40 * Math.sin(y / 3 * PI)) * 2 / 3
+      + (160 * Math.sin(y / 12 * PI) + 320 * Math.sin(y * PI / 30)) * 2 / 3;
+    const tLng = (x, y) => 300 + x + 2 * y + 0.1 * x * x + 0.1 * x * y + 0.1 * Math.sqrt(Math.abs(x))
+      + (20 * Math.sin(6 * x * PI) + 20 * Math.sin(2 * x * PI)) * 2 / 3 + (20 * Math.sin(x * PI) + 40 * Math.sin(x / 3 * PI)) * 2 / 3
+      + (150 * Math.sin(x / 12 * PI) + 300 * Math.sin(x / 30 * PI)) * 2 / 3;
+    let dLat = tLat(lng - 105, lat - 35), dLng = tLng(lng - 105, lat - 35);
+    const rad = lat / 180 * PI; let m = Math.sin(rad); m = 1 - ee * m * m; const sm = Math.sqrt(m);
+    dLat = (dLat * 180) / ((a * (1 - ee)) / (m * sm) * PI); dLng = (dLng * 180) / (a / sm * Math.cos(rad) * PI);
+    return [lat - dLat, lng - dLng];
+  }
+  const llStr = (ll) => gcjToWgs(ll[0], ll[1]).map((v) => v.toFixed(6)).join(",");
+  const plansPin = (ll, label) => `https://maps.apple.com/?ll=${llStr(ll)}&q=${encodeURIComponent(label)}`;
+  const plansGo = (ll) => `https://maps.apple.com/?daddr=${llStr(ll)}&dirflg=r`;
   function placeRow(name, q, extra = {}) {
     const ll = extra.ll;
     return `<li>
-      <span class="place-name">${esc(name)}${extra.a ? `<small class="addr">${esc(extra.a)}</small>` : ""}<small class="addr">${ll ? `${esc(q)} · ${ll[0].toFixed(5)}, ${ll[1].toFixed(5)}` : ""}</small></span>
+      <span class="place-name">${esc(name)}${extra.a ? `<small class="addr">${esc(extra.a)}</small>` : ""}<small class="addr">${ll ? esc(q) : ""}</small></span>
       <span class="place-btns">
-        <a class="map-btn" href="${ll ? amapPin(ll, q) : mapsSearch(q)}" target="_blank" rel="noopener" aria-label="Voir ${esc(name)} sur la carte">${ICON.pin}${ll ? "Amap" : "Plans"}</a>
-        <a class="map-btn go" href="${ll ? amapGo(ll, q) : mapsGo(q)}" target="_blank" rel="noopener" aria-label="Itinéraire vers ${esc(name)}">${ICON.route}Y aller</a>
+        <a class="map-btn" href="${ll ? plansPin(ll, name) : mapsSearch(q)}" target="_blank" rel="noopener" aria-label="Voir ${esc(name)} sur la carte">${ICON.pin}Plans</a>
+        <a class="map-btn go" href="${ll ? plansGo(ll) : mapsGo(q)}" target="_blank" rel="noopener" aria-label="Itinéraire vers ${esc(name)}">${ICON.route}Y aller</a>
         ${extra.w ? `<a class="map-btn web" href="${esc(extra.w)}" target="_blank" rel="noopener" aria-label="Site de ${esc(name)}">${ICON.globe}Site</a>` : ""}
       </span>
     </li>`;
